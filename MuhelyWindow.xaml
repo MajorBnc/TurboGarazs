@@ -1,0 +1,38 @@
+<Window x:Class="TurboGarazs.MuhelyWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Szerelőműhely" Width="460" Height="360"
+        Background="#F1F5F9" WindowStartupLocation="CenterOwner"
+        FontFamily="Segoe UI">
+    <Grid Margin="24">
+        <Border Background="White" BorderBrush="#A7F3D0" BorderThickness="1"
+                CornerRadius="16" Padding="22">
+            <StackPanel>
+                <TextBlock Text="SZERELŐMŰHELY" FontSize="13" FontWeight="Bold" Foreground="#059669"/>
+                <TextBlock Text="Jármű karbantartása" FontSize="21" FontWeight="Bold"
+                           Foreground="#0F172A" Margin="0,5,0,18"/>
+                <Border Background="#ECFDF5" CornerRadius="10" Padding="15">
+                    <StackPanel>
+                        <TextBlock x:Name="NevText" FontSize="18" FontWeight="Bold" Foreground="#065F46"/>
+                        <TextBlock x:Name="AllapotText" FontSize="15" Foreground="#334155" Margin="0,8,0,0"/>
+                        <TextBlock Text="A javítás 25 ponttal növeli az állapotot (maximum 100)."
+                                   FontSize="12" Foreground="#64748B" TextWrapping="Wrap" Margin="0,10,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Grid Margin="0,20,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Button Grid.Column="0" Content="🔧  Javítás" Click="Javit_Click" Height="44"
+                            Background="#059669" Foreground="White" FontWeight="Bold"
+                            BorderThickness="0" Cursor="Hand"/>
+                    <Button Grid.Column="2" Content="Mégse" Click="Megse_Click" Height="44"
+                            Background="#E2E8F0" Foreground="#334155" FontWeight="Bold"
+                            BorderThickness="0" Cursor="Hand"/>
+                </Grid>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

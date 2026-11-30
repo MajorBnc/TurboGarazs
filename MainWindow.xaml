@@ -1,0 +1,199 @@
+<Window x:Class="TurboGarazs.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="TurboGarázs - Mini versenyjáték"
+        Width="1100" Height="670" MinWidth="980" MinHeight="620"
+        WindowStartupLocation="CenterScreen" Background="#F1F5F9"
+        FontFamily="Segoe UI">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="18"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="16"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- FEJLEC -->
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Orientation="Horizontal">
+                <Border Background="#2563EB" Width="62" Height="62" CornerRadius="16">
+                    <TextBlock Text="🏁" FontFamily="Segoe UI Emoji" FontSize="30"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <StackPanel Margin="15,3,0,0">
+                    <TextBlock Text="TURBOGARÁZS" FontSize="25" FontWeight="Bold" Foreground="#0F172A"/>
+                    <TextBlock Text="Indíts versenyt, gyűjts pontokat, javítsd a járgányokat!"
+                               FontSize="13" Foreground="#64748B" Margin="0,4,0,0"/>
+                </StackPanel>
+            </StackPanel>
+            <Border Grid.Column="1" Background="#DBEAFE" CornerRadius="12" Padding="16,10"
+                    VerticalAlignment="Center">
+                <TextBlock Text="🎯  CÉL: 100 PONT" FontSize="16" FontWeight="Bold" Foreground="#1D4ED8"/>
+            </Border>
+        </Grid>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="270"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="240"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- BAL OLDAL: JARMUVEK -->
+            <Border Grid.Column="0" Background="#0F172A" CornerRadius="18" Padding="20">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="12"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="A garázsod" FontSize="20" FontWeight="Bold" Foreground="White"/>
+                        <TextBlock Text="Válassz egy járművet!" Foreground="#CBD5E1" Margin="0,7,0,0"/>
+                    </StackPanel>
+                    <ListBox x:Name="JarmuLista" Grid.Row="2" FontSize="17"
+                             DisplayMemberPath="Nev" Padding="6" Background="#E2E8F0"
+                             BorderThickness="0" SelectionChanged="JarmuLista_SelectionChanged"/>
+                    <Border Grid.Row="3" Background="#1E293B" CornerRadius="12" Padding="13" Margin="0,16,0,0">
+                        <TextBlock Text="💡  OOP: a listában autók és motorok is vannak, mégis Jarmu típusú a lista."
+                                   Foreground="#E2E8F0" FontSize="12" TextWrapping="Wrap"/>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- KOZEP: KIVALASZTOTT JARMU -->
+            <Border Grid.Column="2" Background="White" CornerRadius="18" Padding="22"
+                    BorderBrush="#E2E8F0" BorderThickness="1">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="20"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="22"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Border Background="#DBEAFE" CornerRadius="16" Padding="18" Height="174">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="145"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="AKTUÁLIS VERSENYZŐ" FontSize="12" FontWeight="Bold"
+                                           Foreground="#1D4ED8"/>
+                                <TextBlock x:Name="NevText" Text="Villám" FontSize="32" FontWeight="Bold"
+                                           Foreground="#0F172A" Margin="0,6,0,3"/>
+                                <TextBlock x:Name="TipusText" Text="Autó" FontSize="16" Foreground="#475569"/>
+                            </StackPanel>
+                            <TextBlock x:Name="IkonText" Grid.Column="1" Text="🏎️" FontFamily="Segoe UI Emoji"
+                                       FontSize="85" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- TULAJDONSAGOK -->
+                    <StackPanel Grid.Row="2">
+                        <TextBlock Text="Jármű állapota" FontSize="17" FontWeight="Bold" Foreground="#0F172A"/>
+                        <Grid Margin="0,14,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="🔧  Műszaki állapot" FontSize="14" Foreground="#334155"/>
+                            <TextBlock x:Name="AllapotText" Grid.Column="1" Text="100 / 100"
+                                       Foreground="#475569" FontSize="13"/>
+                        </Grid>
+                        <ProgressBar x:Name="AllapotBar" Minimum="0" Maximum="100" Value="100"
+                                     Height="20" Foreground="#22C55E" Background="#E2E8F0" Margin="0,8,0,0"/>
+                        <Grid Margin="0,18,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="🏆  Összegyűjtött pont" FontSize="14" Foreground="#334155"/>
+                            <TextBlock x:Name="PontText" Grid.Column="1" Text="0 pont"
+                                       Foreground="#475569" FontSize="13"/>
+                        </Grid>
+                        <ProgressBar x:Name="PontBar" Minimum="0" Maximum="100" Value="0"
+                                     Height="20" Foreground="#F59E0B" Background="#E2E8F0" Margin="0,8,0,0"/>
+                        <TextBlock x:Name="SebessegText" Text="Sebesség: 150 km/h" FontWeight="Bold"
+                                   Foreground="#1D4ED8" FontSize="15" Margin="0,18,0,0"/>
+                    </StackPanel>
+
+                    <!-- GOMBOK: 2. FELADAT: ide készíts egy harmadik, Adatlap nevű gombot! -->
+                    <Grid Grid.Row="4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="8"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="8"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Button Grid.Column="0" Content="🏁  Versenyzés" Click="Verseny_Click"
+                                Height="54" Background="#2563EB" Foreground="White" FontWeight="Bold"
+                                FontSize="14" Cursor="Hand" BorderThickness="0"/>
+                        <Button Grid.Column="2" Content="🔧  Műhely" Click="Javitas_Click"
+                                Height="54" Background="#059669" Foreground="White" FontWeight="Bold"
+                                FontSize="14" Cursor="Hand" BorderThickness="0"/>
+                        <Button Grid.Column="4" Content="📋  Adatlap" Click="Adatlap_Click"
+                                Height="54" Background="#7C3AED" Foreground="White" FontWeight="Bold"
+                                FontSize="14" Cursor="Hand" BorderThickness="0"/>
+                    </Grid>
+
+                    <Border Grid.Row="5" Background="#F8FAFC" CornerRadius="12" Padding="14"
+                            Margin="0,19,0,0" VerticalAlignment="Top">
+                        <StackPanel>
+                            <TextBlock Text="📣  Eseménynapló" FontSize="15" FontWeight="Bold" Foreground="#0F172A"/>
+                            <TextBlock x:Name="UzenetText" Text="Válassz járművet és kezdődhet a verseny!"
+                                       TextWrapping="Wrap" FontSize="14" Foreground="#475569" Margin="0,9,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- JOBB OLDAL: JATEKSZABALYOK -->
+            <Border Grid.Column="4" Background="White" CornerRadius="18" Padding="19"
+                    BorderBrush="#E2E8F0" BorderThickness="1">
+                <StackPanel>
+                    <TextBlock Text="Játékszabályok" FontSize="20" FontWeight="Bold" Foreground="#0F172A"/>
+                    <TextBlock Text="Egyszerű játék, igazi OOP!" FontSize="12" Foreground="#64748B" Margin="0,6,0,17"/>
+                    <Border Background="#EFF6FF" Padding="14" CornerRadius="11">
+                        <StackPanel>
+                            <TextBlock Text="🚗  Autó" FontSize="17" FontWeight="Bold" Foreground="#1D4ED8"/>
+                            <TextBlock Text="Verseny: +15 pont" Foreground="#334155" Margin="0,7,0,0"/>
+                            <TextBlock Text="Állapot: -10" Foreground="#334155" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Background="#FFF7ED" Padding="14" CornerRadius="11" Margin="0,12,0,0">
+                        <StackPanel>
+                            <TextBlock Text="🏍️  Motor" FontSize="17" FontWeight="Bold" Foreground="#C2410C"/>
+                            <TextBlock Text="Verseny: +20 pont" Foreground="#334155" Margin="0,7,0,0"/>
+                            <TextBlock Text="Állapot: -15" Foreground="#334155" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Background="#F0FDF4" Padding="14" CornerRadius="11" Margin="0,12,0,0">
+                        <StackPanel>
+                            <TextBlock Text="🔧  Javítás" FontSize="17" FontWeight="Bold" Foreground="#15803D"/>
+                            <TextBlock Text="Állapot: +25" Foreground="#334155" Margin="0,7,0,0"/>
+                            <TextBlock Text="Maximum: 100" Foreground="#334155" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Border>
+                    <TextBlock Text="Műhely: ShowDialog(), Adatlap: Show()."
+                                   FontSize="12" TextWrapping="Wrap" Foreground="#64748B" Margin="0,17,0,0"/>
+                        <TextBlock Text="20 alatti állapottal nem lehet versenyezni."
+                               FontSize="13" TextWrapping="Wrap" Foreground="#64748B" Margin="0,17,0,0"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+        <TextBlock Grid.Row="4" Text="Dolgozat • 3 OOP-osztály • öröklődés • virtual / override • List&lt;Jarmu&gt;"
+                   FontSize="12" Foreground="#64748B"/>
+    </Grid>
+</Window>
